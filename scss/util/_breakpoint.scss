@@ -42,15 +42,15 @@ $breakpoints-hidpi: (
 /// @type Keyword
 $print-breakpoint: large !default;
 
-$-zf-zero-breakpoint: small !default;
+$zf-zero-breakpoint: small !default;
 
-$-zf-breakpoints-keys: value.map-to-list($breakpoints, 'keys');
+$zf-breakpoints-keys: value.map-to-list($breakpoints, 'keys');
 
 @if list.nth(map.values($breakpoints), 1) != 0 {
   @error 'The first key in the $breakpoints map must have a value of "0".';
 }
 @else {
-  $-zf-zero-breakpoint: list.nth(map.keys($breakpoints), 1);
+  $zf-zero-breakpoint: list.nth(map.keys($breakpoints), 1);
 }
 
 /// All of the names in this list will be output as classes in your CSS, like `.small-12`, `.medium-6`, and so on. Each value in this list must also be in the `$breakpoints` map.
@@ -161,8 +161,8 @@ $breakpoint-classes: (small medium large) !default;
   @for $i from 1 through list.length($values) {
     $value: list.nth($values, $i);
     $str: breakpoint($value);
-    $bp: list.index($-zf-breakpoints-keys, list.nth($value, 1));
-    $pbp: list.index($-zf-breakpoints-keys, $print-breakpoint);
+    $bp: list.index($zf-breakpoints-keys, list.nth($value, 1));
+    $pbp: list.index($zf-breakpoints-keys, $print-breakpoint);
     // Direction of media query (up, down, or only)
     $dir: if(list.length($value) > 1, list.nth($value, 2), up);
 
@@ -277,7 +277,7 @@ $breakpoint-classes: (small medium large) !default;
   $list: ();
   $found-key: false;
 
-  @each $name in $-zf-breakpoints-keys {
+  @each $name in $zf-breakpoints-keys {
     @if ($name == $key) {
       $found-key: true;
     }
