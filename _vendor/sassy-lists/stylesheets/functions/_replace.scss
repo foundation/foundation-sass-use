@@ -21,26 +21,30 @@
 /// 
 /// @return {List}
 ///
- 
+@use "../helpers/true" as is_true;
+@use "purge";
+@use "to-list";
+@use "sass:list";
+
 @function sl-replace($list, $old, $value) {
   $_: sl-missing-dependencies('sl-is-true', 'sl-purge', 'sl-to-list');
 
   $running: true;
 
   @while $running {
-    $index: index($list, $old);
+    $index: list.index($list, $old);
 
     @if not $index {
       $running: false;
     }
 
     @else {
-      $list: set-nth($list, $index, $value);
+      $list: list.set-nth($list, $index, $value);
     }
 
   }
 
-  $list: if(sl-is-true($value), $list, sl-purge($list));
+  $list: if(is_true.sl-is-true($value), $list, purge.sl-purge($list));
   
-  @return sl-to-list($list);
+  @return to-list.sl-to-list($list);
 }

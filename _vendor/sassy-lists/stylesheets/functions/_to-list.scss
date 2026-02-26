@@ -12,9 +12,10 @@
 /// 
 /// @return {List}
 ///
+@use "sass:list";
 
-@function sl-to-list($value, $separator: list-separator($value)) {
-  @return join((), $value, $separator);
+@function sl-to-list($value, $separator: list.separator($value)) {
+  @return list.join((), $value, $separator);
 }
 
 ///
