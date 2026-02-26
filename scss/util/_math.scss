@@ -86,7 +86,7 @@
   @if meta.type-of($fraction) == 'number' {
     // "50%"
     @if math.unit($fraction) == '%' {
-      @return (unit.strip-unit($fraction), 100);
+      @return (divide($fraction, $fraction * 0 + 1), 100);
     }
     @else if (math.unit($fraction) == '') {
       // "0.5"
