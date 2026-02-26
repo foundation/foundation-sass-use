@@ -24,7 +24,7 @@
 ///
 /// @returns {Number} A calculated percentage value.
 @function grid-column($columns) {
-  @return math2.fraction-to-percentage($columns, $denominator: row.$grid-column-count);
+  @return math2.fraction-to-percentage($columns, $denominator: grid.$grid-column-count);
 }
 
 /// Creates a grid column.
@@ -32,7 +32,7 @@
 /// @param {Mixed} $columns [$grid-column-count] - Width of the column. Refer to the `grid-column()` function to see possible values.
 /// @param {Mixed} $gutters [$grid-column-gutter] - Spacing between columns. Refer to the `grid-column-gutter()` function to see possible values.
 @mixin grid-column(
-  $columns: row.$grid-column-count,
+  $columns: grid.$grid-column-count,
   $gutters: grid.$grid-column-gutter
 ) {
   float: global.$global-left;
@@ -64,7 +64,7 @@
 /// Shorthand for `grid-column()`.
 /// @alias grid-column
 @function grid-col(
-  $columns: row.$grid-column-count
+  $columns: grid.$grid-column-count
 ) {
   @return grid-column($columns);
 }
@@ -72,7 +72,7 @@
 /// Shorthand for `grid-column()`.
 /// @alias grid-column
 @mixin grid-col(
-  $columns: row.$grid-column-count,
+  $columns: grid.$grid-column-count,
   $gutters: grid.$grid-column-gutter
 ) {
   @include grid-column($columns, $gutters);
@@ -112,7 +112,7 @@
 
   // Push/pull
   @else if meta.type-of($position) == 'number' {
-    $offset: math.percentage(math2.divide($position, row.$grid-column-count));
+    $offset: math.percentage(math2.divide($position, grid.$grid-column-count));
 
     position: relative;
     #{global.$global-left}: $offset;
@@ -183,15 +183,15 @@
 ///
 /// @param {Number|List} $width [$grid-column-count] - Width to make the column. You can pass in any value accepted by the `grid-column()` function, such as `6`, `50%`, or `1 of 2`.
 @mixin grid-column-size(
-  $columns: row.$grid-column-count
+  $columns: grid.$grid-column-count
 ) {
-  width: column.grid-column($columns);
+  width: grid-column($columns);
 }
 
 /// Shorthand for `grid-column-size()`.
 /// @alias grid-column-size
 @mixin grid-col-size(
-  $columns: row.$grid-column-count
+  $columns: grid.$grid-column-count
 ) {
   @include grid-column-size($columns);
 }

@@ -97,7 +97,9 @@
   // fixes recent Chrome version not limiting child width
   // https://stackoverflow.com/questions/34934586/white-space-nowrap-and-flexbox-did-not-work-in-chrome
   @if $columns == expand {
-    min-width: 0;
+    & {
+      min-width: 0;
+    }
   }
 }
 
@@ -198,7 +200,7 @@
   }
 
   @include mixins.zf-each-breakpoint {
-    @for $i from 1 through row.$grid-column-count {
+    @for $i from 1 through grid.$grid-column-count {
       // Sizing (percentage)
       .#{mixins.$zf-size}-#{$i} {
         flex: flex-grid-column($i);
