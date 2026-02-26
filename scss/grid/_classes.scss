@@ -107,14 +107,14 @@
   }
 
   @include mixins.zf-each-breakpoint {
-    @for $i from 1 through row.$grid-column-count {
+    @for $i from 1 through grid.$grid-column-count {
       // Column width
       .#{mixins.$zf-size}-#{$i} {
         @include column.grid-column-size($i);
       }
 
       // Source ordering
-      @if $i < row.$grid-column-count {
+      @if $i < grid.$grid-column-count {
         @if $push {
           .#{mixins.$zf-size}-#{$push}-#{$i} {
             @include column.grid-col-pos($i);

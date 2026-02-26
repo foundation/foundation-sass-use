@@ -13,6 +13,9 @@
 ///
 /// @return {List}
 ///
+@use "../helpers/true" as is_true;
+@use "to-list";
+@use "sass:list";
 
 @function sl-purge($list) {
   $_: sl-missing-dependencies('sl-is-true', 'sl-to-list');
@@ -20,12 +23,12 @@
   $result: ();
 
   @each $item in $list {
-    @if sl-is-true($item) {
-      $result: append($result, $item, list-separator($list));
+    @if is_true.sl-is-true($item) {
+      $result: list.append($result, $item, list.separator($list));
     }
   }
 
-  @return sl-to-list($result);
+  @return to-list.sl-to-list($result);
 }
 
 ///

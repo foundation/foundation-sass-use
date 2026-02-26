@@ -15,10 +15,11 @@
 /// @return {List}
 ///
 
+@use "replace";
 @function sl-remove($list, $value) {
   $_: sl-missing-dependencies('sl-replace');
 
-  @return sl-replace($list, $value, null);
+  @return replace.sl-replace($list, $value, null);
 }
 
 ///
